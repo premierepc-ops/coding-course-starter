@@ -222,9 +222,12 @@ def build_dashboard(current_user=None, host: str = "") -> dict:
         num = spec["num"]
         info = parsed.get(num, {})
         quiz = quiz_by_phase.get(num, {}) if num >= 0 else {}
-        status = info.get("status", "not_started")
-        if num >= 0 and quiz.get("passed") and status != "complete":
-            status = "in_progress" if status == "not_started" else status
+        if quiz.get("passed"):
+            status = "complete"
+        elif num == unlocked_phase:
+            status = "in_progress"
+        else:
+            status = info.get("status", "not_started")
 
         phases.append(
             PhaseState(
@@ -384,26 +387,25 @@ def _pick_next_action(phases, learner, current_user, setup, unlocked_phase, is_i
 
 
 def current_phase_for_user(current_user=None) -> int:
-    """Return the learner's current phase number (0–6) for nav gating."""
+    """Return the learner's current phase (0–6) for nav gating.
+
+    Advance rule: pass each phase quiz (≥70%) to unlock the next phase.
+    Unsigned users stay at Phase 0. Instructors see everything.
+    """
     if not current_user or not getattr(current_user, "is_authenticated", False):
         return 0
     if getattr(current_user, "is_admin", False):
         return 6
 
-    slug = getattr(current_user, "slug", None)
-    if not slug:
-        return 0
-
-    parsed = _parse_phases_from_markdown(_read_progress_file(slug))
+    quiz = _quiz_summary(current_user.id)
     for num in range(7):
-        info = parsed.get(num, {})
-        if info.get("status") != "complete":
+        if not quiz.get(num, {}).get("passed"):
             return num
     return 6
 
 
 def build_nav(current_user=None) -> dict:
-    """Which nav links to show — follows progress.md current phase."""
+    """Which nav links to show — follows quiz-pass unlock."""
     if current_user and getattr(current_user, "is_authenticated", False):
         if getattr(current_user, "is_admin", False):
             return {

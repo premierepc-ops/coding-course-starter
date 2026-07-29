@@ -18,7 +18,8 @@
 | Student GitHub | Thin **Lab Kit** for local Cursor/Python/git practice — **does not deploy** |
 | Railway tokens / Actions / collaborator invites | **Removed from student path entirely** |
 | Student-facing UI | **Never** shows instructor ops, token steps, or deploy pitfalls |
-| Phase unlock authority | Instructor (admin UI), not quiz auto-advance |
+| Phase unlock authority | **Quiz pass ≥70% advances** to the next phase (instructor override later in admin) |
+| Existing students (Jaqira) | **Leave standalone as-is.** Rebuild applies to **this template only** — no cutover/migration of her Railway or repo. |
 
 **One sentence:** Host the classroom once; teach coding and Cursor locally; put Railway back in the syllabus only as a watched demo.
 
@@ -160,16 +161,11 @@ No more editing `progress.md` on GitHub to unstick a student.
 
 ---
 
-## 9. Migration (Jaqira first)
+## 9. Existing students (leave alone)
 
-1. Freeze her repo as production source — stop fixing tokens there.
-2. Export `quiz.db` / feedback DB from her Railway volume if scores matter.
-3. Parse any `.learners/jaqira/progress.md` into `progress` + `session_notes`.
-4. Copy About Me HTML into `about_me`.
-5. Deploy multi-tenant platform to **one** Railway (reuse or new URL).
-6. Create user `jaqira`, fresh PIN, restore phase state.
-7. Banner old student repos: archived; class site is \<URL\>.
-8. Remove or disable student-facing `railway-deploy.yml` from template so clones cannot recreate the failure mode.
+**Jaqira and any other standalone student installs stay as-is.** No migration, no cutover, no touching her Railway or `jungwon79/jaqira-coding-course`.
+
+This rebuild lands in **`premierepc-ops/coding-course-starter` (template)** for the next cohort only. Optional later: disable student `railway-deploy.yml` in the template so new clones cannot recreate the old failure mode.
 
 ---
 
@@ -183,9 +179,9 @@ No more editing `progress.md` on GitHub to unstick a student.
 4. About Me edit → DB → public `/aboutme/<slug>`  
 5. Single Railway deploy from instructor repo  
 6. Docs rewrite: `ARCHITECTURE.md`, `ONBOARDING.md`, `DEPLOY.md` (instructor-only), `TRAINING_PROGRAM.md` Phase 1/4  
-7. Migrate Jaqira as first tenant  
+7. Template cutover for **new** students only — existing standalone learners untouched  
 
-**MVP exit criteria:** Two learners on one URL; isolated scores; instructor unlocks phases; Phase 1 guide has zero token/collaborator steps; Jaqira continues without her old Railway project.
+**MVP exit criteria:** Two **new** learners on one URL; isolated scores; quiz ≥70% advances phases; Phase 1 guide has zero token/collaborator steps; Jaqira’s standalone site left alone.
 
 ### v1
 
@@ -236,19 +232,18 @@ Reply yes/no (or edit) on each before coding starts:
 - [ ] **D.** About Me moves to in-app DB edit on class site — approved  
 - [ ] **E.** Thin Lab Kit repo for local practice (no deploy) — approved  
 - [ ] **F.** Ship student-UI purge (`session.html` gating + Phase 1 rewrite) **first** as a fast PR while MVP builds — approved  
-- [ ] **G.** Migrate Jaqira onto shared platform as first tenant — approved  
+- [x] **G.** **Do NOT migrate Jaqira** — leave her standalone; template-only rebuild — **APPROVED**  
 - [ ] **H.** Platform repo name stays `coding-course-starter` **or** rename to `coding-course` (pick one)  
+- [x] **I.** Quiz ≥70% required to advance phases — **APPROVED**  
 
 ---
 
 ## 14. Suggested build order after approval
 
-1. Fast PR: hide instructor content on `/start`; rewrite Phase 1 student copy (no DB yet)  
+1. Wave 0: hide instructor content on `/start`; rewrite Phase 0/1; **quiz ≥70% advances phases**  
 2. Schema + auth + admin enroll/PIN  
-3. Progress DB + unlock UI; wire Course Home / session gates  
+3. Progress notes in DB (optional); gates already quiz-driven  
 4. About Me DB  
 5. Docs + Lab Kit stub  
-6. Jaqira migration + cutover URL  
-7. Delete student deploy path from template  
-
-Parallel agents can own (2)–(4) once (1) lands and A–H are checked.
+6. New-student cutover on shared Railway (standalone learners untouched)  
+7. Delete student deploy path from template

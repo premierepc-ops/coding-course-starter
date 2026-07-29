@@ -13,7 +13,9 @@
 | **Class Platform** | One Flask app on **one** Railway. Guides, quizzes, auth, progress, About Me, guestbook lab, sandboxes. Instructor-owned git → deploy. |
 | **Lab Kit** | Thin private repo per student: `lessons/<slug>/` scripts only. Git practice. **No deploy. No RAILWAY_TOKEN.** |
 | **Day-1 credential** | Class URL + name + **per-student PIN** |
-| **Progress** | Database + instructor unlock UI — not `progress.md` in git |
+| **Advance** | **Pass phase quiz (≥70%) to unlock the next phase** |
+| **Existing students** | **Leave standalone as-is** (e.g. Jaqira). Rebuild is **template-only**. |
+| **Progress notes** | Instructor notes / milestones in admin later — not `progress.md` as the unlock gate |
 | **Student UI** | Never shows instructor ops, tokens, deploy pitfalls, or Railway runbooks |
 
 ### What “coding with Cursor” means at graduation
@@ -544,14 +546,14 @@ Per learner:
 
 Confirm each line:
 
-- [ ] **C0** End state = “coding with Cursor” checklist in §0 — approved  
-- [ ] **C1** Phase 0–6 lesson tables are the syllabus of record — approved  
-- [ ] **C2** Kill student Railway/token/template-deploy path — approved  
-- [ ] **C3** Quiz banks will be rewritten for parity (no untaught questions) — approved  
-- [ ] **C4** Final unlock requires phase **passes**, not attempts — approved  
-- [ ] **C5** Graduation = final + capstone + doing checks + explain — approved  
-- [ ] **C6** Wave 0 (hide instructor ops + Phase 0/1 rewrite) ships first — approved  
-- [ ] **C7** Jaqira migrates to shared platform as first student — approved  
+- [x] **C0** End state = “coding with Cursor” checklist in §0 — **APPROVED**  
+- [x] **C1** Phase 0–6 lesson tables are the syllabus of record — **APPROVED**  
+- [x] **C2** Kill student Railway/token/template-deploy path — **APPROVED**  
+- [x] **C3** Quiz banks will be rewritten for parity (no untaught questions) — **APPROVED**  
+- [x] **C4** Quiz ≥70% required to **advance phases** + final unlock on passes — **APPROVED**  
+- [x] **C5** Graduation = final + capstone + doing checks + explain — **APPROVED**  
+- [x] **C6** Wave 0 (hide instructor ops + Phase 0/1 rewrite) ships first — **APPROVED**  
+- [x] **C7** Leave Jaqira / standalone students as-is — **template-only rebuild** — **APPROVED**  
 
 ---
 

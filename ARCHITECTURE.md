@@ -102,9 +102,9 @@ You do **not** need one giant update. Ship in slices:
 
 **Rule of thumb:** The live site updates when the student's repo **`main`** branch runs **Deploy to Railway** successfully. Check their repo **Actions** tab, not Railway Source.
 
-## Phase unlocks (progress.md, not quiz pass)
+## Phase unlocks (quiz pass ≥70%)
 
-Nav links and phase guides follow **`.learners/<slug>/progress.md`**, not quiz scores alone. Passing a quiz is recorded but does not automatically open the next phase — the instructor marks phases complete in `progress.md`.
+Nav links and phase guides unlock when the learner **passes the previous phase quiz (≥70%)**. See `CURRICULUM_FINAL.md`. (Older docs mentioning `progress.md` as the unlock gate are obsolete — template rebuild in progress.)
 
 ## Session feedback (curriculum improvement)
 

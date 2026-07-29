@@ -85,7 +85,7 @@ SESSION_2_GUIDE = {
                 "Sign in on this site if you're not already.",
                 "Take the Phase 2 quiz — scenario questions, not memorized definitions.",
                 "Below 70%? Your instructor helps you review wrong answers, then you retake.",
-                "Passed? Great — your instructor updates progress.md when you're ready for Phase 3.",
+                "Passed (≥70%)? Phase 3 unlocks automatically — keep going on Course Home.",
             ],
             "link": {"label": "Open Phase 2 quiz", "href": "/quiz/phase/2"},
         },
@@ -172,7 +172,7 @@ SESSION_3_GUIDE = {
             "directions": [
                 "Take Phase 3 quiz when your feature works locally.",
                 "70%+ is the goal. Review wrong answers with your instructor if not.",
-                "Your instructor marks Phase 3 complete in progress.md when you're ready for Phase 4.",
+                "Pass the Phase 3 quiz (≥70%) to unlock Phase 4.",
             ],
             "link": {"label": "Open Phase 3 quiz", "href": "/quiz/phase/3"},
         },
