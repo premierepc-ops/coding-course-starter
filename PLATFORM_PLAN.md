@@ -1,7 +1,8 @@
 # Platform Plan — Shared Multi-Student Class
 
-**Status:** Planning — do not implement until Matthew approves MVP scope below.  
-**Why this exists:** The per-student template clone + per-student Railway + `RAILWAY_TOKEN` rollout failed with a real learner (Jaqira). Instructor ops warnings (`deploy_pitfalls`, Step 1b Railway runbook) are visible on student `/start`. Progress unlocks live in git files that were never created. This document is the rebuild plan.
+**Status:** Planning — do not implement until Matthew approves.  
+**Syllabus of record:** [`CURRICULUM_FINAL.md`](./CURRICULUM_FINAL.md) — full phase-by-phase lessons, quizzes, pacing, and graduation. This file is the **platform/infra** companion only.  
+**Why this exists:** The per-student template clone + per-student Railway + `RAILWAY_TOKEN` rollout failed with a real learner (Jaqira). Instructor ops warnings (`deploy_pitfalls`, Step 1b Railway runbook) are visible on student `/start`. Progress unlocks live in git files that were never created.
 
 ---
 
