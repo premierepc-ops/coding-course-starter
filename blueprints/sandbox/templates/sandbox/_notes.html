@@ -1,0 +1,9 @@
+{% if notes %}
+  <ul class="welcome-list">
+    {% for n in notes %}
+      <li>{{ n.body }} <span class="muted" style="font-size:0.8rem;">· {{ n.created_at }}</span></li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="muted">No notes yet — post the first one.</p>
+{% endif %}

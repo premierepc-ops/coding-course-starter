@@ -73,9 +73,9 @@ START_GUIDE = {
             "title": "About Me on the class site",
             "summary": "A short personal page on the class site — no deploy tokens, no waiting on Actions.",
             "directions": [
-                "Stay signed in. Open **About Me** from the nav (or `/aboutme/`).",
-                "With your instructor, put your name and 2–3 sentences about you on the class site.",
-                "Refresh and confirm your words show up. (An in-browser edit form is the long-term path; your instructor will show you today's exact clicks.)",
+                "Stay signed in. Open **About Me** from the nav.",
+                "Click **Edit About Me** — write 2–3 sentences about you.",
+                "Save, then refresh. Your page is live at `/aboutme/yourslug` on the class site (no deploy wait).",
             ],
             "link": {"label": "Open About Me", "href": "/aboutme/"},
         },

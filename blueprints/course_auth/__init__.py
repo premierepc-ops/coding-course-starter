@@ -1,4 +1,3 @@
-import hashlib
 import hmac
 import os
 import time
@@ -14,7 +13,8 @@ from flask_login import (
     logout_user,
 )
 
-from course_config import LEARNERS
+from course_config import LEARNERS, get_learners
+from learner_store import get_by_id, verify_pin
 
 course_auth_bp = Blueprint("course_auth", __name__, template_folder="templates")
 
@@ -35,40 +35,10 @@ class CourseUser(UserMixin):
         self.email = None
 
 
-def _learner_by_slug(slug):
-    for learner in LEARNERS:
-        if learner["slug"] == slug:
-            return learner
-    return None
-
-
-def _expected_learner_pin(learner):
-    """PIN from Railway/local env, or optional per-learner pin in course_config (local dev)."""
-    env_pin = os.environ.get("LEARNER_PIN", "").strip()
-    if env_pin:
-        return env_pin
-    return str(learner.get("pin", "")).strip()
-
-
-def _pin_required():
-    """Production deploys must set LEARNER_PIN so sign-in is not honor-system."""
-    if os.environ.get("LEARNER_PIN", "").strip():
-        return True
-    if os.environ.get("RAILWAY_ENVIRONMENT") or os.environ.get("RAILWAY_PROJECT_ID"):
-        return True
-    return False
-
-
-def _stable_user_id(slug: str) -> int:
-    digest = hashlib.sha256(slug.encode()).hexdigest()
-    return int(digest[:7], 16) % 999_999 + 1
-
-
 def user_from_learner(learner, is_admin=False):
     if is_admin:
         return CourseUser(0, "instructor", "Instructor", is_admin=True)
-    slug = learner["slug"]
-    return CourseUser(_stable_user_id(slug), slug, learner["name"], is_admin=False)
+    return CourseUser(learner["id"], learner["slug"], learner["name"], is_admin=False)
 
 
 def _login_rate_key(kind: str, slug: str = "") -> str:
@@ -93,6 +63,13 @@ def _secrets_match(provided: str, expected: str) -> bool:
     return hmac.compare_digest(provided.encode(), expected.encode())
 
 
+def _pin_required() -> bool:
+    """Always require PIN once any learner exists, and always on Railway."""
+    if os.environ.get("RAILWAY_ENVIRONMENT") or os.environ.get("RAILWAY_PROJECT_ID"):
+        return True
+    return bool(get_learners())
+
+
 def init_auth(app):
     login_manager.init_app(app)
     login_manager.login_view = "course_auth.login"
@@ -109,10 +86,10 @@ def load_user(user_id):
     if uid == 0:
         return CourseUser(0, "instructor", "Instructor", is_admin=True)
 
-    for learner in LEARNERS:
-        if _stable_user_id(learner["slug"]) == uid:
-            return user_from_learner(learner)
-    return None
+    learner = get_by_id(uid)
+    if not learner:
+        return None
+    return user_from_learner(learner)
 
 
 @course_auth_bp.route("/login", methods=["GET", "POST"])
@@ -121,6 +98,8 @@ def login():
         if current_user.is_admin:
             return redirect(url_for("quiz.admin_view"))
         return redirect(url_for("home"))
+
+    learners = get_learners()
 
     if request.method == "POST":
         if request.form.get("instructor") == "1":
@@ -141,10 +120,9 @@ def login():
             flash("Wrong instructor password.")
             return redirect(url_for("course_auth.login", instructor=1))
 
-        if not LEARNERS:
+        if not learners:
             flash(
-                "No learners registered yet. Your instructor adds you in course_config.py "
-                "or Railway Variables before sign-in works."
+                "No learners registered yet. Your instructor enrolls you from the Instructor admin page."
             )
             return redirect(url_for("course_auth.login"))
 
@@ -155,23 +133,10 @@ def login():
             flash("Too many attempts. Wait a few minutes and try again.")
             return redirect(url_for("course_auth.login"))
 
-        learner = _learner_by_slug(slug)
+        learner = verify_pin(slug, pin)
         if not learner:
-            flash("Pick your name from the list.")
-            return redirect(url_for("course_auth.login"))
-
-        expected_pin = _expected_learner_pin(learner)
-        if _pin_required():
-            if not expected_pin:
-                flash("Student sign-in is not configured yet. Ask your instructor for help.")
-                return redirect(url_for("course_auth.login"))
-            if not _secrets_match(pin, expected_pin):
-                _record_login_attempt(rate_key)
-                flash("Wrong PIN. Ask your instructor if you forgot it.")
-                return redirect(url_for("course_auth.login"))
-        elif expected_pin and not _secrets_match(pin, expected_pin):
             _record_login_attempt(rate_key)
-            flash("Wrong PIN.")
+            flash("Wrong name or PIN. Ask your instructor if you forgot it.")
             return redirect(url_for("course_auth.login"))
 
         login_user(user_from_learner(learner))
@@ -182,12 +147,11 @@ def login():
         return redirect(url_for("home"))
 
     show_instructor = request.args.get("instructor") == "1"
-    pin_required = _pin_required()
     return render_template(
         "course_auth/login.html",
-        learners=LEARNERS,
+        learners=learners,
         show_instructor=show_instructor,
-        pin_required=pin_required,
+        pin_required=_pin_required(),
     )
 
 

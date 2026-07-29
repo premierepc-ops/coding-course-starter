@@ -49,8 +49,8 @@ PHASE_CATALOG = [
         "tagline": "Routes, SQLite, and HTMX — copy the guestbook pattern.",
         "links": [
             {"label": "Phase 3 guide", "href": "/session/3", "min_phase": 3},
-            {"label": "Read recon.md", "href": None, "note": "In .learners/<slug>/ — your instructor shares this here"},
             {"label": "Guestbook lab", "href": "/guestbook/", "min_phase": 3},
+            {"label": "Your sandbox", "href": "/sandbox/", "min_phase": 3},
             {"label": "Phase 3 quiz", "href": "/quiz/phase/3", "min_phase": 3},
         ],
     },
@@ -414,6 +414,7 @@ def build_nav(current_user=None) -> dict:
                 "home": True,
                 "aboutme": True,
                 "guestbook": True,
+                "sandbox": True,
                 "quiz": True,
                 "admin": True,
             }
@@ -425,6 +426,7 @@ def build_nav(current_user=None) -> dict:
             "home": True,
             "aboutme": phase >= 1,
             "guestbook": phase >= 3,
+            "sandbox": phase >= 3,
             "quiz": phase >= 0,
             "admin": False,
         }
@@ -435,6 +437,7 @@ def build_nav(current_user=None) -> dict:
         "home": True,
         "aboutme": False,
         "guestbook": False,
+        "sandbox": False,
         "quiz": False,
         "admin": False,
     }

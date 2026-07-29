@@ -146,7 +146,11 @@
   <div class="admin-header">
     <h2>Quiz Review — Instructor Dashboard</h2>
     <div class="sub">Every attempt, every wrong answer, auto-feedback, and your notes. Spare no punches.</div>
-    <div class="sub"><a href="{{ url_for('session_feedback.instructor_review') }}">Session feedback by step →</a> (what worked / didn't — improve guides)</div>
+    <div class="sub">
+      <a href="{{ url_for('admin_roster.roster') }}">Class roster (enroll / PIN) →</a>
+      ·
+      <a href="{{ url_for('session_feedback.instructor_review') }}">Session feedback by step →</a>
+    </div>
   </div>
 
   {% for ls in learner_summaries %}

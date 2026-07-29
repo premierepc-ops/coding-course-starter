@@ -9,13 +9,13 @@ WELCOME = {
     ),
     "helps_you": [
         "Learn what the tools are (Phase 0) before you install anything",
-        "Set up free apps on your computer with your instructor",
-        "Type and run code yourself, then see it live on the internet",
+        "Set up Cursor and Python on your computer with your instructor",
+        "Type and run code yourself, then put your About Me on the class site",
     ],
     "by_the_end": [
         "Build something and explain how it works",
         "Read a short program and say what it does out loud",
-        "Publish updates from your keyboard to a link in a browser",
+        "Use Cursor as a tool — not a crutch — and keep learning on your own",
     ],
     "phase0_note": "Start with Phase 0 — Meet your tools. No installs until you've read it.",
     "cta": "Let's get started",

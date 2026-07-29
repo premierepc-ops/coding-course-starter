@@ -40,7 +40,10 @@ from blueprints.aboutme import aboutme_bp
 from blueprints.guestbook import guestbook_bp
 from blueprints.quiz import quiz_bp
 from blueprints.session_feedback import session_feedback_bp
+from blueprints.admin_roster import admin_roster_bp
+from blueprints.sandbox import sandbox_bp
 from course_dashboard import build_dashboard, build_nav, current_phase_for_user
+from learner_store import init_learner_store
 from session_feedback_store import feedback_counts, recent_for_step
 from session_guides import SESSION_GUIDES, session_unlocked, session_url, sessions_for_nav
 from start_guide import START_GUIDE
@@ -48,6 +51,7 @@ from tool_icons import TOOL_ICONS
 from tools_guide import TOOLS_GUIDE
 from course_config import LEARNERS
 
+init_learner_store()
 init_auth(app)
 
 app.register_blueprint(course_auth_bp, url_prefix="/")
@@ -55,21 +59,31 @@ app.register_blueprint(aboutme_bp, url_prefix="/aboutme")
 app.register_blueprint(guestbook_bp, url_prefix="/guestbook")
 app.register_blueprint(quiz_bp, url_prefix="/quiz")
 app.register_blueprint(session_feedback_bp)
+app.register_blueprint(admin_roster_bp)
+app.register_blueprint(sandbox_bp, url_prefix="/sandbox")
 
 
 def _feedback_bundle(session_num: int, is_instructor: bool, signed_in: bool) -> dict:
     counts = feedback_counts(session_num)
     can_submit = is_instructor or signed_in
-    step_recent: dict[int, list] = {0: recent_for_step(session_num, 0, limit=2)}
+    # Students only see their own debrief notes; instructors see the class.
+    slug = None
+    if signed_in and not is_instructor:
+        slug = getattr(current_user, "slug", None)
+    step_recent: dict[int, list] = {
+        0: recent_for_step(session_num, 0, limit=2, learner_slug=slug),
+    }
     guide = SESSION_GUIDES.get(session_num) or {}
     for step in guide.get("steps", []):
-        step_recent[step["num"]] = recent_for_step(session_num, step["num"], limit=2)
+        step_recent[step["num"]] = recent_for_step(
+            session_num, step["num"], limit=2, learner_slug=slug
+        )
     return {
         "session_num": session_num,
         "feedback_counts": counts,
         "step_recent": step_recent,
         "can_submit_feedback": can_submit,
-        "feedback_learners": LEARNERS if is_instructor else None,
+        "feedback_learners": list(LEARNERS) if is_instructor else None,
     }
 
 

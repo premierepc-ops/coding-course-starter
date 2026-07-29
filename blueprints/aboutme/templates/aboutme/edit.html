@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Edit About Me{% endblock %}
+
+{% block content %}
+<header class="hero">
+  <p class="eyebrow">Phase 1</p>
+  <h1>Edit About Me</h1>
+  <p class="lede">A few sentences about {{ name }}. Saved here = live on the class site. No deploy wait.</p>
+</header>
+
+<section class="panel">
+  <form method="post" class="auth-form">
+    <label>
+      Your page
+      <textarea name="body" rows="8" required placeholder="Who you are, what you like, why you're learning to code…">{{ body }}</textarea>
+    </label>
+    <button type="submit" class="button">Save</button>
+    <a class="button button-secondary" href="{{ url_for('aboutme.profile', slug=slug) }}" style="margin-left:0.5rem;">Cancel</a>
+  </form>
+</section>
+{% endblock %}

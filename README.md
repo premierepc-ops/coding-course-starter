@@ -1,41 +1,42 @@
-# Coding Course Starter
+# Coding Course — shared class platform
 
-A **self-contained** learn-to-code platform: Flask app + quizzes + HTMX examples + Cursor-native curriculum. One private repo per student via **Use this template**, deploy to Railway. No tie-in to any other site.
+Flask teaching app for **PremierePC**: guides, quizzes, multi-student auth, About Me, guestbook lab, and per-student sandbox.
 
-**Template:** https://github.com/premierepc-ops/coding-course-starter
+**Syllabus:** [`CURRICULUM_FINAL.md`](./CURRICULUM_FINAL.md)  
+**Architecture:** [`ARCHITECTURE.md`](./ARCHITECTURE.md)  
+**Onboarding:** [`ONBOARDING.md`](./ONBOARDING.md)
 
-## Quick start
+## Model
+
+- **One Railway** hosts all students  
+- **Per-student PIN** (enroll at `/admin/roster`)  
+- **Quiz ≥70%** unlocks the next phase  
+- Students practice in a local **Lab Kit** — they do not deploy  
+
+## Local run
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/coding-course-starter.git
-cd coding-course-starter
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env
-# Edit .env — SECRET_KEY and INSTRUCTOR_PASSWORD
-python app.py
+cp .env.example .env   # set SECRET_KEY, INSTRUCTOR_PASSWORD
+export FORCE_INSECURE_COOKIES=1
+python3 app.py
 ```
 
-Visit http://localhost:5000
+Open http://localhost:5000 → instructor login → Roster → enroll a learner.
 
-| URL | Purpose |
-|-----|---------|
-| `/` | Home |
-| `/aboutme/` | Phase 1 personal page |
-| `/guestbook/` | Phase 3 HTMX reference (in-repo) |
-| `/quiz/` | Phase quizzes + final (sign in at `/login`) |
-| `/quiz/admin` | Instructor dashboard (instructor login) |
+## Key URLs
 
-## Onboarding a student
+| Path | Purpose |
+|------|---------|
+| `/tools` | Phase 0 |
+| `/start` | Phase 1 |
+| `/admin/roster` | Enroll / PIN reset |
+| `/aboutme/<slug>` | Student About Me |
+| `/sandbox/<slug>/` | Phase 3+ sandbox |
+| `/quiz/` | Quizzes + final |
 
-See `ONBOARDING.md` and **`DEPLOY.md`**. Summary: **Use this template** → collaborator invite → `RAILWAY_TOKEN` secret → GitHub Actions deploys to your Railway project.
+## Status
 
-## Course docs
-
-- `TRAINING_PROGRAM.md` — agent handoff / curriculum
-- `DEPLOY.md` — student repo → GitHub Actions → Railway (read this first for deploy)
-- `ONBOARDING.md` — setup checklist
-- `.learners/<slug>/` — profile, progress, recon, capstone
-
-## Stack
-
-Python 3 · Flask · Jinja2 · HTMX · SQLite · Gunicorn · Railway · Cursor
+Template rebuild for the shared-platform model. Existing standalone student installs are left as-is.

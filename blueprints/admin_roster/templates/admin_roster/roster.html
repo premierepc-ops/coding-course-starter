@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Class roster{% endblock %}
+
+{% block content %}
+<header class="hero">
+  <p class="eyebrow">Instructor</p>
+  <h1>Class roster</h1>
+  <p class="lede">Enroll students, set PINs, activate or deactivate. Each student gets their own PIN — never share one PIN for the whole class.</p>
+  <p class="muted"><a href="{{ url_for('quiz.admin_view') }}">← Quiz review</a></p>
+</header>
+
+<section class="panel">
+  <h2>Enroll a learner</h2>
+  <form method="post" class="auth-form">
+    <input type="hidden" name="action" value="enroll">
+    <label>Display name <input type="text" name="name" required placeholder="Jaqira"></label>
+    <label>Slug (login id) <input type="text" name="slug" required pattern="[a-z0-9][a-z0-9_-]{0,31}" placeholder="jaqira"></label>
+    <label>PIN (give them privately) <input type="text" name="pin" required minlength="4" autocomplete="off"></label>
+    <label>Age (optional) <input type="number" name="age" min="1" max="120"></label>
+    <button type="submit" class="button">Enroll</button>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>Learners</h2>
+  {% if not learners %}
+    <p class="muted">No learners yet. Enroll the first student above.</p>
+  {% else %}
+    <ul class="welcome-list">
+      {% for L in learners %}
+      <li>
+        <strong>{{ L.name }}</strong> · <code>{{ L.slug }}</code>
+        {% if L.age %} · age {{ L.age }}{% endif %}
+        · {% if L.is_active %}<span>active</span>{% else %}<span class="muted">inactive</span>{% endif %}
+        <form method="post" style="margin-top:0.5rem;display:flex;flex-wrap:wrap;gap:0.5rem;align-items:end;">
+          <input type="hidden" name="slug" value="{{ L.slug }}">
+          <label style="margin:0;">New PIN <input type="text" name="pin" minlength="4" autocomplete="off" required></label>
+          <button type="submit" name="action" value="reset_pin" class="button button-secondary">Reset PIN</button>
+          {% if L.is_active %}
+            <button type="submit" name="action" value="deactivate" class="button button-secondary">Deactivate</button>
+          {% else %}
+            <button type="submit" name="action" value="activate" class="button button-secondary">Activate</button>
+          {% endif %}
+        </form>
+      </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</section>
+{% endblock %}

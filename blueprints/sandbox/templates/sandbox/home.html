@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Sandbox · {{ learner.name }}{% endblock %}
+
+{% block extra_head %}
+<script src="https://unpkg.com/htmx.org@1.9.12"></script>
+{% endblock %}
+
+{% block content %}
+<header class="hero">
+  <p class="eyebrow">Phase 3+ sandbox</p>
+  <h1>{{ learner.name }}'s sandbox</h1>
+  <p class="lede">Your notes wall — HTMX + SQLite, scoped to you. Copy this pattern for your Phase 3 feature.</p>
+</header>
+
+<section class="panel">
+  <h2>Notes wall</h2>
+  <form
+    hx-post="{{ url_for('sandbox.post_note', slug=slug) }}"
+    hx-target="#notes-box"
+    hx-swap="innerHTML"
+  >
+    <label>
+      Add a note
+      <input type="text" name="body" maxlength="500" required placeholder="Say something…">
+    </label>
+    <button type="submit" class="button">Post</button>
+  </form>
+  <div id="notes-box" style="margin-top:1rem;">
+    {% include "sandbox/_notes.html" %}
+  </div>
+</section>
+{% endblock %}
