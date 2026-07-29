@@ -13,7 +13,7 @@
 | Hosting | **ONE** Railway project hosts **all** students |
 | Source of truth for the live class site | Instructor org repo only (`premierepc-ops/...`) |
 | Student Day-1 credential | Class URL + name + **per-student PIN** |
-| Progress / phase unlock | **Database**, not `.learners/*/progress.md` |
+| Phase unlock | **Quiz pass ≥70%** unlocks the next phase (not `progress.md`) |
 | Scores | Shared `quiz.db` (or single schema) scoped by `user_id` |
 | Student GitHub | Thin **Lab Kit** for local Cursor/Python/git practice — **does not deploy** |
 | Railway tokens / Actions / collaborator invites | **Removed from student path entirely** |
