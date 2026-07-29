@@ -145,7 +145,19 @@ def init_db():
         for i, q in enumerate(QUESTIONS, start=1):
             db.execute(
                 "INSERT INTO questions (id, phase, text, option_a, option_b, option_c, option_d, correct, explanation, topic, difficulty) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
-                (i, q["phase"], q["text"], q["a"], q["b"], q["c"], q["d"], q["correct"], q["explanation"], q["topic"], q["difficulty"])
+                (
+                    i,
+                    q["phase"],
+                    q["text"],
+                    q["option_a"],
+                    q["option_b"],
+                    q["option_c"],
+                    q["option_d"],
+                    q["correct"],
+                    q["explanation"],
+                    q["topic"],
+                    q["difficulty"],
+                )
             )
         db.execute(
             "INSERT OR REPLACE INTO meta (key, value) VALUES ('questions_version', ?)",
