@@ -107,8 +107,34 @@ def feedback_counts(session_num: int) -> dict[int, int]:
     return {row["step_num"]: row["n"] for row in rows}
 
 
-def recent_for_step(session_num: int, step_num: int, limit: int = 3):
-    return list_feedback(session_num=session_num, step_num=step_num, limit=limit)
+def recent_for_step(
+    session_num: int,
+    step_num: int,
+    limit: int = 3,
+    learner_slug: Optional[str] = None,
+):
+    """Recent debrief notes. Pass learner_slug to avoid cross-student leakage on shared hosts."""
+    db = get_db()
+    if learner_slug:
+        rows = db.execute(
+            """
+            SELECT * FROM session_step_feedback
+            WHERE session_num=? AND step_num=? AND learner_slug=?
+            ORDER BY created_at DESC LIMIT ?
+            """,
+            (session_num, step_num, learner_slug, limit),
+        ).fetchall()
+    else:
+        rows = db.execute(
+            """
+            SELECT * FROM session_step_feedback
+            WHERE session_num=? AND step_num=?
+            ORDER BY created_at DESC LIMIT ?
+            """,
+            (session_num, step_num, limit),
+        ).fetchall()
+    db.close()
+    return rows
 
 
 def summary_by_session():

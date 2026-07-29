@@ -8,7 +8,7 @@
   <p class="eyebrow">Phase {{ guide.phase_num }}</p>
   <h1>{{ guide.title }}</h1>
   <p class="lede">{{ guide.intro }}</p>
-  {% if guide.roles_note %}
+  {% if is_instructor and guide.roles_note %}
     <p class="muted">{{ guide.roles_note }}</p>
   {% endif %}
   {% if guide.time_estimate %}
@@ -30,7 +30,7 @@
 <section class="panel next-panel">
   <h2>Do this first</h2>
   <p class="next-title">Work through the steps below in order.</p>
-  <p class="muted">Stuck? Ask your instructor — that's what this phase is for.</p>
+  <p class="muted">Stuck? Ask your instructor — that's what this phase is for. Pass the phase quiz (≥70%) to unlock the next phase.</p>
   {% if guide.session_num == 1 and learners %}
     <a class="button" href="{{ url_for('course_auth.login') }}">I'm ready to sign in</a>
   {% elif guide.session_num > 1 %}
@@ -38,9 +38,9 @@
   {% endif %}
 </section>
 
-  {% if guide.deploy_pitfalls %}
+  {% if is_instructor and guide.deploy_pitfalls %}
 <section class="panel">
-  <h2>Do not repeat these mistakes</h2>
+  <h2>Instructor — do not repeat these mistakes</h2>
   <ul class="welcome-list">
     {% for item in guide.deploy_pitfalls %}
       <li>{{ item | linkify }}</li>
@@ -59,14 +59,13 @@
 
   {% if step.student is defined or step.instructor is defined %}
     {% if step.student %}
-    <h3 class="step-role-heading">Student</h3>
     <ol class="direction-list">
       {% for line in step.student %}
         <li>{{ line | linkify }}</li>
       {% endfor %}
     </ol>
     {% endif %}
-    {% if step.instructor %}
+    {% if is_instructor and step.instructor %}
     <h3 class="step-role-heading step-role-heading-instructor">Instructor</h3>
     <ol class="direction-list">
       {% for line in step.instructor %}
@@ -108,7 +107,7 @@
   {% elif next_session and next_session.unlocked %}
     <p>Finished this phase? Continue to <a href="{{ next_session.href }}">Phase {{ next_session.num }} · {{ next_session.short_title }}</a>.</p>
   {% elif next_session %}
-    <p>Finished this phase? <a href="/">Course Home</a> — Phase {{ next_session.num }} opens when your instructor marks Phase {{ next_session.phase_num }} in progress.</p>
+    <p>Finished this phase? Pass the Phase {{ guide.phase_num }} quiz (≥70%) on <a href="/quiz/">Quiz</a> — that unlocks Phase {{ next_session.num }}.</p>
   {% else %}
     <p>Finished the course? <a href="/quiz/">Quiz dashboard</a> · <a href="/">Course Home</a></p>
   {% endif %}

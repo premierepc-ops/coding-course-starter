@@ -101,7 +101,7 @@
   <section class="dashboard-tabpanel" role="tabpanel" id="tab-panel-phases" aria-labelledby="tab-btn-phases" data-tab-panel="phases" hidden>
     <div class="panel dashboard-panel">
       <h2>Phase guides</h2>
-      <p class="muted section-note">Phases 0–6. Locked phases open when your instructor updates progress.md.</p>
+      <p class="muted section-note">Phases 0–6. Pass each phase quiz (≥70%) to unlock the next phase.</p>
       <ol class="course-timeline" aria-label="Course phases">
         {% for s in all_sessions %}
         {% set is_current = s.num == current_phase %}
@@ -113,7 +113,7 @@
               <a class="course-timeline-link" href="{{ s.href }}">Phase {{ s.num }} · {{ s.short_title }}</a>
             {% else %}
               <span class="course-timeline-label">Phase {{ s.num }} · {{ s.short_title }}</span>
-              <span class="course-timeline-note">Opens when Phase {{ s.phase_num }} is marked in progress</span>
+              <span class="course-timeline-note">Opens when you pass the Phase {{ s.num - 1 }} quiz (≥70%)</span>
             {% endif %}
           </div>
         </li>
@@ -153,7 +153,7 @@
   <section class="dashboard-tabpanel" role="tabpanel" id="tab-panel-map" aria-labelledby="tab-btn-map" data-tab-panel="map" hidden>
     <div class="panel dashboard-panel">
       <h2>Course map</h2>
-      <p class="muted section-note">Phases, quizzes, and links. Nav and guides follow progress.md — not quiz scores alone.</p>
+      <p class="muted section-note">Phases, quizzes, and links. Pass a phase quiz (≥70%) to unlock the next one.</p>
       <div class="phase-grid">
         {% for phase in phases %}
         <article class="phase-card status-{{ phase.status }}">

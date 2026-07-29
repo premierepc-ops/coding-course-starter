@@ -1,7 +1,7 @@
 name: Deploy to Railway
 
-# Student repo pushes deploy to the instructor's Railway project via a project token.
-# No Railway account for the student — only RAILWAY_TOKEN in GitHub repo secrets.
+# Instructor org repo only — deploys the shared class platform.
+# Students never receive RAILWAY_TOKEN. See DEPLOY.md / ARCHITECTURE.md.
 on:
   push:
     branches: [main]

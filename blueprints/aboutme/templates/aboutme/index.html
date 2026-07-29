@@ -1,8 +1,31 @@
 {% extends "base.html" %}
 
-{% block title %}About Me{% endblock %}
+{% block title %}About {% if name %}{{ name }}{% else %}Me{% endif %}{% endblock %}
 
 {% block content %}
-<h1>About {{ name }}</h1>
-<p>Replace this page with your own content during Phase 1.</p>
+<header class="hero">
+  <p class="eyebrow">About Me</p>
+  {% if name %}
+    <h1>About {{ name }}</h1>
+  {% else %}
+    <h1>About Me</h1>
+    <p class="lede">Sign in to open your page, or ask your instructor for your profile link (<code>/aboutme/yourname</code>).</p>
+    <a class="button" href="{{ url_for('course_auth.login') }}">Sign in</a>
+  {% endif %}
+</header>
+
+{% if name %}
+<section class="panel">
+  {% if body %}
+    <div class="aboutme-body">{{ body | e | replace('\n', '<br>') | safe }}</div>
+  {% else %}
+    <p class="muted">Nothing here yet — Phase 1 is a good time to add a few sentences about you.</p>
+  {% endif %}
+  {% if can_edit %}
+    <p style="margin-top:1.25rem;">
+      <a class="button" href="{{ url_for('aboutme.edit', slug=slug) }}">Edit About Me</a>
+    </p>
+  {% endif %}
+</section>
+{% endif %}
 {% endblock %}

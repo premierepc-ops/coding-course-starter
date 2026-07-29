@@ -38,10 +38,14 @@
             {% if nav.guestbook %}
                 <a href="/guestbook/"{% if nav_active and nav_active.startswith('guestbook.') %} aria-current="page"{% endif %}>Guestbook</a>
             {% endif %}
+            {% if nav.sandbox %}
+                <a href="/sandbox/"{% if nav_active and nav_active.startswith('sandbox.') %} aria-current="page"{% endif %}>Sandbox</a>
+            {% endif %}
             {% if nav.quiz %}
                 <a href="/quiz/"{% if nav_active and nav_active.startswith('quiz.') %} aria-current="page"{% endif %}>Quiz</a>
             {% endif %}
             {% if nav.admin %}
+                <a href="/admin/roster">Roster</a>
                 <a href="/quiz/admin">Instructor</a>
             {% endif %}
             {% if current_user.is_authenticated %}

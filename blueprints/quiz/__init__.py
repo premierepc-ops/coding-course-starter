@@ -30,10 +30,15 @@ def get_learner(slug):
     """Find a learner by slug (stored as username on quiz attempts)."""
     if not slug:
         return None
-    for learner in LEARNERS:
-        if learner.get("slug") == slug:
-            return learner
-    return None
+    try:
+        from learner_store import get_by_slug
+
+        return get_by_slug(slug)
+    except Exception:
+        for learner in LEARNERS:
+            if learner.get("slug") == slug:
+                return learner
+        return None
 
 
 def learner_for_user(user):
@@ -43,6 +48,20 @@ def learner_for_user(user):
     if getattr(user, "is_admin", False):
         return None
     return get_learner(getattr(user, "slug", None) or getattr(user, "username", None))
+
+
+def phase_quiz_passed(user_id: int, phase: int, min_pct: float = 70.0) -> bool:
+    db = get_db()
+    row = db.execute(
+        "SELECT MAX(percentage) AS best FROM quiz_attempts WHERE user_id=? AND phase=?",
+        (user_id, phase),
+    ).fetchone()
+    db.close()
+    return bool(row and row["best"] is not None and row["best"] >= min_pct)
+
+
+def missing_passed_phases(user_id: int) -> list[int]:
+    return [p for p in range(0, 7) if not phase_quiz_passed(user_id, p)]
 
 
 def personalize(text, learner):
@@ -145,7 +164,19 @@ def init_db():
         for i, q in enumerate(QUESTIONS, start=1):
             db.execute(
                 "INSERT INTO questions (id, phase, text, option_a, option_b, option_c, option_d, correct, explanation, topic, difficulty) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
-                (i, q["phase"], q["text"], q["a"], q["b"], q["c"], q["d"], q["correct"], q["explanation"], q["topic"], q["difficulty"])
+                (
+                    i,
+                    q["phase"],
+                    q["text"],
+                    q["option_a"],
+                    q["option_b"],
+                    q["option_c"],
+                    q["option_d"],
+                    q["correct"],
+                    q["explanation"],
+                    q["topic"],
+                    q["difficulty"],
+                )
             )
         db.execute(
             "INSERT OR REPLACE INTO meta (key, value) VALUES ('questions_version', ?)",
@@ -282,11 +313,13 @@ def dashboard():
             "SELECT COUNT(*) FROM quiz_attempts WHERE user_id=? AND phase=?",
             (current_user.id, phase)
         ).fetchone()[0]
+        passed = bool(best and best["percentage"] >= 70)
         phase_data.append({
             "phase": phase,
             "name": PHASE_NAMES[phase],
             "best": best,
             "attempts": attempt_count,
+            "passed": passed,
         })
 
     final_best = db.execute(
@@ -304,6 +337,7 @@ def dashboard():
     db.close()
 
     submitted = request.args.get("submitted")
+    all_phases_passed = all(pd["passed"] for pd in phase_data)
 
     return render_template(
         "quiz/dashboard.html",
@@ -313,6 +347,7 @@ def dashboard():
         phase_names=PHASE_NAMES,
         student_note=student_note,
         submitted=submitted,
+        all_phases_passed=all_phases_passed,
     )
 
 
@@ -407,15 +442,10 @@ def final_test():
         abort(403)
     db = get_db()
 
-    # Require phases 0–6 before the final
-    completed_phases = db.execute(
-        "SELECT DISTINCT phase FROM quiz_attempts WHERE user_id=? AND phase BETWEEN 0 AND 6",
-        (current_user.id,),
-    ).fetchall()
-    completed_set = {r["phase"] for r in completed_phases}
-    if not all(p in completed_set for p in range(0, 7)):
+    # Require phases 0–6 passed at ≥70% before the final
+    missing = missing_passed_phases(current_user.id)
+    if missing:
         db.close()
-        missing = [p for p in range(0, 7) if p not in completed_set]
         return render_template("quiz/final_locked.html", missing=missing, phase_names=PHASE_NAMES)
 
     questions = db.execute(

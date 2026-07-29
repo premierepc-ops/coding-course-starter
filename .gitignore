@@ -11,3 +11,9 @@ instance/
 .learners/*
 !.learners/_TEMPLATE/
 !.learners/_TEMPLATE/**
+
+# Lab Kit practice folders are per-student — keep the shared template only.
+lessons/*
+!lessons/_TEMPLATE/
+!lessons/_TEMPLATE/**
+!lessons/.gitkeep
