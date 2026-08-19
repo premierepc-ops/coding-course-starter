@@ -38,6 +38,17 @@
   {% endif %}
 </section>
 
+  {% if is_instructor and guide.instructor_setup %}
+<section class="panel">
+  <h2>Instructor — local setup blockers</h2>
+  <ul class="welcome-list">
+    {% for item in guide.instructor_setup %}
+      <li>{{ item | linkify }}</li>
+    {% endfor %}
+  </ul>
+</section>
+  {% endif %}
+
   {% if is_instructor and guide.deploy_pitfalls %}
 <section class="panel">
   <h2>Instructor — do not repeat these mistakes</h2>
@@ -57,25 +68,23 @@
   </div>
   <p class="muted step-summary">{{ step.summary }}</p>
 
-  {% if step.student is defined or step.instructor is defined %}
-    {% if step.student %}
+  {% if step.student %}
     <ol class="direction-list">
       {% for line in step.student %}
         <li>{{ line | linkify }}</li>
       {% endfor %}
     </ol>
-    {% endif %}
-    {% if is_instructor and step.instructor %}
-    <h3 class="step-role-heading step-role-heading-instructor">Instructor</h3>
-    <ol class="direction-list">
-      {% for line in step.instructor %}
-        <li>{{ line | linkify }}</li>
-      {% endfor %}
-    </ol>
-    {% endif %}
   {% elif step.directions %}
     <ol class="direction-list">
       {% for line in step.directions %}
+        <li>{{ line | linkify }}</li>
+      {% endfor %}
+    </ol>
+  {% endif %}
+  {% if is_instructor and step.instructor %}
+    <h3 class="step-role-heading step-role-heading-instructor">Instructor</h3>
+    <ol class="direction-list">
+      {% for line in step.instructor %}
         <li>{{ line | linkify }}</li>
       {% endfor %}
     </ol>

@@ -168,7 +168,7 @@ Instructor marks Phase 0 complete after quiz (or oral) + debrief.
 
 | ID | Time | Where | Lesson | Student does | Acceptance |
 |----|------|-------|--------|--------------|------------|
-| **1.1** | 25m | Local | Install & verify | Install Cursor + Python 3; `python --version`; `git --version`; open Cursor usage dashboard | Version strings print; found dashboard |
+| **1.1** | 25m | Local | Install & verify | Install Cursor + Python 3; `python --version` or `python3 --version`; `git --version`; open Cursor usage dashboard. Fedora: skip python.org and skip a stuck `dnf update` — distro Python + Cursor AppImage. | Version strings print; found dashboard |
 | **1.2** | 10m | Platform | Sign in | Open class URL → pick name → enter **their** PIN → Course Home shows their name | Signed in; sees Phase 1 guide |
 | **1.3** | 30m | Lab Kit | First code, no AI | Create `lessons/<slug>/hello.py`; two `print`s; predict-run; break syntax on purpose; read error; fix | Runs; explains both lines; reads one traceback aloud |
 | **1.4** | 20m | Lab Kit | AI responsibly | One scoped Ask/Composer task (e.g. favorite-color script); comment every line; explain before save; check usage | Explains every line; knows type vs Tab vs Agent cost |

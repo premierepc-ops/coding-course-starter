@@ -51,7 +51,7 @@
 1. Instructor (before class): Admin → Add learner → set PIN → phase 0 open.
 2. Give student: **live URL + name + PIN**.
 3. Sign in → Course Home → `/tools` glossary → optional Phase 0 quiz.
-4. Install Cursor + Python; verify `python --version`.
+4. Install Cursor + Python; verify `python --version` (or `python3 --version` on Fedora/Linux). A stuck Fedora `dnf update` is not a blocker.
 5. Clone/open **Lab Kit** → type `hello.py` by hand → run in terminal.
 6. Edit **About Me on the class site** (in-app form → DB). Live immediately. No PR, no Actions wait.
 7. Done when: hello runs locally + About Me saved + Phase 1 quiz ≥70% + can explain add/commit/push.

@@ -15,7 +15,7 @@ TOOLS_GUIDE = {
         {
             "name": "Python",
             "icon": "python",
-            "what": "A programming language — one way to write code. Install from python.org on your laptop; Cursor helps you edit Python files but does not include Python itself.",
+            "what": "A programming language — one way to write code. Install from python.org on Windows/macOS, or use the Python already on Fedora/Linux (`python3 --version`). Cursor helps you edit Python files but does not include Python itself.",
         },
         {
             "name": "Cursor",

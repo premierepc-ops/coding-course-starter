@@ -1,6 +1,7 @@
 """Plain-English Phase 1 directions shown at /start and on the course home checklist.
 
-Student-facing steps only. Instructor runbooks live in DEPLOY.md / admin — not here.
+Student steps are in START_GUIDE["steps"]. Fedora/Linux instructor notes are
+instructor-only in the session template (instructor_setup + step.instructor).
 """
 
 START_GUIDE = {
@@ -10,8 +11,17 @@ START_GUIDE = {
         "Install your tools, run your first Python script, try AI once the right way, "
         "and sign in on the class site. Pass the Phase 1 quiz (≥70%) to unlock Phase 2."
     ),
+    "instructor_setup": [
+        "A stuck Fedora system update (`dnf update`, `dnf upgrade`, or GNOME Software) does **not** block Phase 1. Only Cursor, Python 3, and Git are required.",
+        "Do **not** send Fedora students to python.org — that fights the distro Python. Check `python3 --version` first; Fedora usually already has it.",
+        "If `python` is missing but `python3` works: `sudo dnf install python-unversioned-command` so later `python hello.py` steps match the rest of the course.",
+        "Install only what is missing: `sudo dnf install python3 python3-pip git python-unversioned-command fuse`. Skip a full `dnf update` if it is failing.",
+        "If `dnf update` 404s or says the release is no longer supported, the laptop is likely on an EOL Fedora. Check `cat /etc/fedora-release`. If `python3` and `git` already work, continue class; upgrading Fedora is an instructor job, not a student Day-1 task.",
+        "Cursor on Linux is the **AppImage** from https://cursor.com. `chmod +x` the file, then run it. If it will not start, install FUSE (`sudo dnf install fuse`) and retry.",
+        "Fedora Silverblue / Kinoite: do not use `dnf`. Python is usually already there; Cursor is still the AppImage.",
+    ],
     "milestones": [
-        "Cursor and Python installed; `python --version` works",
+        "Cursor and Python installed; `python --version` or `python3 --version` works",
         "Signed in on the class site with your name and PIN",
         "hello.py typed by you (no AI), run successfully, one error fixed",
         "One AI-assisted script where you can explain every line",
@@ -24,11 +34,18 @@ START_GUIDE = {
             "title": "Install Cursor and Python",
             "summary": "Cursor is the editor. Python runs your code — Cursor does not include Python.",
             "directions": [
-                "Install **Cursor** from https://cursor.com",
-                "Install **Python 3** from https://python.org/downloads/ (Windows: check **Add Python to PATH**).",
-                "Open Cursor → Terminal. Run `python --version` — you must see a version number.",
-                "Run `git --version`. If it fails, install Git from https://git-scm.com/downloads once.",
+                "Install **Cursor** from https://cursor.com. On Fedora or other Linux, download the **Linux AppImage** (not the Windows installer).",
+                "**Windows / macOS:** install **Python 3** from https://python.org/downloads/ (Windows: check **Add Python to PATH**).",
+                "**Fedora / Linux:** in a terminal run `python3 --version`. If you see a version, Python is already installed — skip python.org. A stuck Fedora update is OK; this course does not need `dnf update`.",
+                "If Fedora is missing Python or Git: `sudo dnf install python3 python3-pip git python-unversioned-command`. Install those packages only — do not wait for a full system update.",
+                "Open Cursor → Terminal. Run `python --version` (if that fails, `python3 --version`) — you must see a version number.",
+                "Run `git --version`. If it fails: Fedora uses the `dnf install` line above; Windows/macOS use https://git-scm.com/downloads once.",
                 "Open the **Cursor usage dashboard** (so you know your Hobby plan budget). Ask your instructor if you can't find it.",
+            ],
+            "instructor": [
+                "If Fedora Software / `dnf update` is stuck: ignore it for class. Verify `python3 --version` and `git --version`, then the Cursor AppImage.",
+                "If `dnf` itself 404s (EOL Fedora): stay on course if Python and Git already work. Do not spend Day 1 migrating the OS unless those commands fail.",
+                "If the AppImage will not run: `chmod +x Cursor-*.AppImage`, then `sudo dnf install fuse` and run it again.",
             ],
             "link": {"label": "Download Cursor", "href": "https://cursor.com"},
         },
@@ -52,7 +69,7 @@ START_GUIDE = {
                 "Create `lessons/yourname/hello.py`.",
                 'Type yourself: `print("Hello, world!")` and `print("I typed this myself.")`',
                 "Before you run: say out loud what you think will print.",
-                "Terminal → `python lessons/yourname/hello.py` — both lines must print.",
+                "Terminal → `python lessons/yourname/hello.py` (or `python3` if `python` is not found) — both lines must print.",
                 "Break it on purpose (delete a quote), run again, **read the error**, then fix it.",
             ],
         },
